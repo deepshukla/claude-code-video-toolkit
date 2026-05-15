@@ -1,6 +1,6 @@
 import { AbsoluteFill, Series, Audio, staticFile, Sequence } from 'remotion';
 import { ThemeProvider, defaultTheme } from './config/theme';
-import { demoConfig, videoConfig, calculateTotalFrames } from './config/demo-config';
+import { demoConfig, videoConfig } from './config/demo-config';
 import { AnimatedBackground, Vignette, LogoWatermark, NarratorPiP } from './components/core';
 import {
   TitleSlide,
@@ -21,15 +21,6 @@ import type {
 
 export const ProductDemo: React.FC = () => {
   const { fps } = videoConfig;
-  const totalFrames = calculateTotalFrames(demoConfig, fps);
-
-  // Calculate scene frame offsets for narrator timing
-  let currentFrame = 0;
-  const sceneOffsets = demoConfig.scenes.map((scene) => {
-    const offset = currentFrame;
-    currentFrame += scene.durationSeconds * fps;
-    return offset;
-  });
 
   return (
     <ThemeProvider theme={defaultTheme}>
@@ -62,12 +53,12 @@ export const ProductDemo: React.FC = () => {
 
         {/* Narrator PiP */}
         {demoConfig.narrator?.enabled && (
-          <Sequence from={demoConfig.narrator.startFrame || demoConfig.audio?.voiceoverStartFrame || 0}>
-            <NarratorPiP
-              config={demoConfig.narrator}
-              totalFrames={totalFrames - (demoConfig.narrator.startFrame || 0)}
-            />
-          </Sequence>
+          <NarratorPiP
+            videoFile={demoConfig.narrator.videoFile}
+            position={demoConfig.narrator.position}
+            size={demoConfig.narrator.size}
+            startFrame={demoConfig.narrator.startFrame ?? demoConfig.audio?.voiceoverStartFrame ?? 0}
+          />
         )}
 
         {/* Professional overlays */}

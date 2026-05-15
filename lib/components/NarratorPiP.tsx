@@ -117,8 +117,8 @@ export const NarratorPiP: React.FC<NarratorPiPProps> = ({
         style={{
           width: '100%',
           height: '100%',
-          objectFit: 'contain', // Show full video, may letterbox
-          objectPosition: 'center bottom',
+          objectFit: 'cover',
+          objectPosition,
         }}
         muted
       />
